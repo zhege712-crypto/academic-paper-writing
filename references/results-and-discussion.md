@@ -125,6 +125,23 @@ Before delivering Results, scan for these failure signs:
 
 Fix by rewriting around `lead-in -> visual/evidence cluster -> uptake`, adding a scope condition only when the Defensive-Writing Gate requires it. Move secondary figures to captions, tables, appendix, or supplementary material when they do not change the main claim.
 
+## Engineering Figure Aesthetics (Anti-AI-Infographic Rules)
+
+When authoring or revising schematics and result plots for IEEE/SCI engineering journals, avoid the unmistakable "AI slide-deck / Tailwind infographic" look:
+
+- **Avoid**: pastel rounded-card containers, pill-shaped cartoon vehicles, rainbow background phase boxes, heavy drop shadows, peach/yellow warning banners, and mismatched sans-serif fonts.
+- **Prefer**: pure LaTeX/TikZ vector schematics (or restrained serif Matplotlib matching the journal typeface, e.g., Times New Roman + STIX math), a compact grayscale-safe engineering palette (ink, slate/navy, deep teal, muted brick, warm ochre), top-down engineering silhouettes, witness-tick dimension lines, clean hairline vertical phase dividers on a white canvas, and explicit dashed control-flow branches for failure/stall paths.
+- **High-resolution visual check**: Always inspect rendered high-DPI PNGs/PDFs for label collisions with curves, stems touching math bars, legend boxes covering data points, or text crowding figure edges.
+
+## Attribution-Clean Evaluation and Physical-Mechanism Pairing
+
+Direct audits of recent accepted engineering/vehicular-technology (e.g., IEEE TVT) papers highlight four high-leverage practices that separate rigorous studies from routine benchmark reports:
+
+1. **Eliminate safety-layer and wrapper attribution confounding**: When a learned controller runs behind a safety filter, rate-limited wrapper, or low-level tracker, explicitly report safety-layer clipping/intervention rates for every active arm and evaluate a **matched simple rule inside the exact same wrapper** under identical actuation budgets.
+2. **Pair statistical summaries with physical time-series and compact sensitivity plots**: Pair aggregate tradeoff/CI figures with (a) **matched single-case physical time-series trajectories** from verified runs that directly expose the control mechanism and upstream propagation, and (b) **compact multi-factor transfer sensitivity plots** (e.g., dumbbell/dot plots across binary physical factors and unseen out-of-distribution lags) instead of bloated 30-row tables. Always verify exact trace numbers before formulating or revising physical-mechanism hypotheses.
+3. **Retain failed runs and separate selection/abortion bias**: Keep stalled or unrecovered trials inside primary capped metrics (never silently dropping failures), and pair full-panel totals with common-qualified subsets whenever aborted trials mechanically lower cumulative cost metrics.
+4. **Report formal uncertainty and honest failure rates**: Prefer paired block tests with simultaneous confidence intervals and multiple-comparison adjustments (e.g., Bonferroni CIs + Holm-adjusted $p$-values) over bare `Mean (±Std)` tables, and briefly explain any surface tension (e.g., when step-down Holm $p < 0.05$ while a more conservative simultaneous CI crosses zero). Never boast "100% / zero-failure" in prose when finite failure rates occur on unseen seeds or safety envelopes enforce constraints.
+
 ## Discussion Section Jobs
 
 Discussion should do at least three of these:

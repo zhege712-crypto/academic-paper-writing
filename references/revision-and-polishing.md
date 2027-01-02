@@ -145,6 +145,22 @@ Never argue from authority. Argue from evidence, scope, and manuscript changes.
 - Strip decorative or arbitrary italics and mid-sentence bolding (especially in the Introduction and ordinary list items), retaining bold only for standard structural labels required by the venue template.
 - Keep tense consistent: past for methods/results, present for general claims and paper structure.
 
+## Anti-AI-Smell Prose and Acronym Audit
+
+Before final delivery, run a dedicated anti-AI-smell and technical-consistency scan:
+
+- **Prose rhythm & paragraph floor**: Keep English body sentences concise (~14–22 words average; split >28-word nested sentences and overly long contribution first sentences). Ensure **every narrative paragraph contains at least 3 complete sentences** (eliminating 1–2 sentence stubs around equations or headings).
+- **Eliminate AI-smell giveaways**: Remove rhetorical questions (`?`) from Introduction; eliminate overused AI connectors and clichés (`rather than`, prose em-dashes `—`, `operating frontier`, repetitive `First... Second... Third... consistently outperforms state-of-the-art` praise); keep conclusion paragraphs concise summaries without dumping redundant numbers.
+- **Spelling & acronym first-use audit**: Enforce strict US vs. UK spelling consistency for the venue (`meters`, `modeled`, `neighbor`, `optimize` for IEEE). Verify every acronym (`MARL`, `V2V`, `PPO`, `FIFO`, `TraCI`, `MLP`, `CI`, etc.) is expanded at its first body appearance—specifically checking early figure captions so captions do not introduce unexpanded acronyms ahead of prose. Strip raw engineering log terms (`RNG`, `SHA-256 verified`) from main prose and figure captions.
+
+## Journal Typesetting and Layout Hygiene (IEEE Two-Column)
+
+When compiling two-column LaTeX manuscripts (e.g., `IEEEtran`), inspect every rendered page for visual comfort and publication-grade balance:
+
+- **Unstack wide floats**: Avoid putting `[!t]` on `figure*` and `table*`, because `!` overrides `\dbltopnumber` and `\dbltopfraction` and can pile three full-width floats onto one page while pushing results into References. Use `[t]` with calibrated `\dbltopfraction` (e.g., `0.58`) and `\setcounter{dbltopnumber}{2}` so figures and tables interleave cleanly with their discussion sections.
+- **Guard headings and tables**: Prevent subheadings from being orphaned at the bottom of a column; keep wide Appendix parameter tables crisp with single-line rows where feasible; verify `0 Errors`, `0 Overfull hboxes`, and `0 Warnings` in the LaTeX log.
+- **Balance the final page**: Avoid leaving lopsided reference columns or letting a 3-line author biography spill alone onto a nearly blank trailing page; tune reference item spacing gently and use IEEEtran's native `\IEEEtriggeratref{N}` so the final page splits into two balanced columns.
+
 ## Chinese Polishing Principles
 
 - Remove empty intensifiers.

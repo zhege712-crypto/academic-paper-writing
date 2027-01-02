@@ -205,6 +205,23 @@ Assuming [explicit calculation rule], the metric can be written as:
 ...
 ```
 
+## Paragraph-Embedded Equations and Formula Restraint
+
+In Problem Formulation, System Model, and Methods sections, avoid shattering prose into choppy 1–2 sentence fragments separated by micro-subheaders (`1) State Space`, `2) Action Space`, ...) and trivial display equations (such as bare tuple listings of 3–4 variables):
+
+- **Embed display equations inside cohesive paragraphs ($\ge 3$ sentences)**: Keep the lead-in, display equation, and `where ...` / `paired with ...` continuation inside one logical paragraph. When generating LaTeX, omit blank lines immediately before and after `\begin{equation}...\end{equation}` so TeX continues the text flush-left as the same paragraph.
+- **Fold trivial set/tuple listings into prose**: Reserve numbered display equations for substantive mathematical definitions, control laws, triggers, wrappers, objectives, or bounds—not bare enumerations that read cleaner inline.
+- **Demote bulky numeric tuples and fixed constants**: Never jam multi-element feature-scale vectors or long fixed plant-parameter lists into narrow two-column prose; keep the clean symbolic equation in the body and move fixed constants/scale vectors to a compact Appendix parameter table or Supporting Material.
+- **Protect two-column equation widths and tags**: Wrap wide equations cleanly across two aligned lines inside `\begin{aligned}...\end{aligned}` so equation numbers `(N)` never drop onto a separate line or cause Overfull hboxes.
+- **Synchronize equation numbers across prose and Algorithms**: Whenever equations are added, merged, or folded into prose, audit every inline `(N)` reference and every Algorithm line referencing an equation to guarantee 1-to-1 accuracy.
+
+## Numerical Precision and Rounding Hygiene
+
+- **Consistent decimal precision**: Standardize overly long continuous numbers (4+ decimal places) to **3 decimal places** across main text, tables, figure annotations, and Supporting Material unless a domain convention or scientific-notation $p$-value dictates otherwise.
+- **Round from raw source floats only**: Always compute rounded display values directly from exact canonical CSV/source floats—never double-round previously rounded manuscript prose.
+- **Explain 0.001 rounding arithmetic proactively**: When paired contrast estimates in a statistical table differ by `0.001` from subtracting rounded arm means in an earlier summary table, add a brief table footnote (`values are rounded from unrounded seed means`).
+- **Keep raw seed IDs and internal tags out of body prose**: Refer to experimental replicates cleanly (`seed 1--12`, `fit 1--5`) in main text and tables, archiving long random-number-generator seed strings, internal directory names, and checksum tags in Supporting Material.
+
 ## Equation Audit Checklist
 
 Before delivering a formula-heavy section, check:
